@@ -1,0 +1,170 @@
+Update my existing Discord bot to include all the features, commands, and dashboard integrations listed below.
+Keep all existing code structure, environment variables, and previous features intact.
+Do not remove or rename existing non-voice-related commands.
+Remove all voice or speech-related features (like TTS, voice summarization, or speech recognition).
+Keep everything text-based and terminal-style.
+
+🧠 Update Instructions
+
+Keep the bot’s current prefix, slash structure, and file organization the same.
+
+Add new commands from the following categories (see below).
+
+Integrate dashboard sync using simple REST endpoints or WebSocket (no breaking changes).
+
+Add premium-tier logic (permission-based using roles or a config list).
+
+Keep all responses text-only — no voice or audio output.
+
+All replies should use a black-and-white cyber-terminal embed theme (monospace font, no emojis, no bright colors).
+
+🧩 COMMANDS TO ADD
+⚙️ Basic Utility Commands
+Command	Function
+/help	Shows categorized command list in terminal-style embed.
+/ping	Checks latency.
+/uptime	Displays bot uptime.
+/serverinfo	Shows server details.
+/userinfo	Shows user details (roles, join date).
+/clear	Clears messages (with permission).
+/ban, /kick, /mute, /unmute, /warn	Moderation tools with log embed.
+/roleinfo	Shows role details.
+/translate	Text translation (no voice).
+🧠 AI & Smart Commands
+Command	Function
+/summarize	Summarizes selected text or recent messages (GPT-based).
+/context	Analyzes mood or sentiment of chat messages.
+/aiask	Asks an AI question — text output only.
+/remind	Sets reminders.
+/todo	Manages a user’s to-do list (add/remove/list).
+/stats	Shows live user and server analytics.
+/poll	Creates interactive polls.
+/dailybrief	Posts daily summary of activity & engagement.
+/status	Displays system info — uptime, memory, CPU, modules.
+💎 Premium / Dashboard-Linked Commands
+Command	Function
+/aianalyze	Deep message analysis — tone, sentiment, trends.
+/autopost	Schedule automatic message or feed posting.
+/webhooklink	Manage webhooks inside Discord.
+/synapse	Advanced contextual AI chat (premium only).
+/audit	Full moderation audit for a user.
+/tracker	Track member activity with periodic updates.
+/notifyme	Alerts user when keywords appear.
+/schedule	Event or reminder scheduler linked to dashboard.
+/insight	Weekly AI-generated community insights.
+/vault	Secure snippet/config storage (JSON-based).
+/dashboardlink	Generates personalized dashboard access link.
+/airole	Automatically assigns dynamic roles (e.g., active users).
+🎮 Fun & Social Commands
+Command	Function
+/rank	Shows user rank & XP progress bar.
+/leaderboard	Displays top members.
+/quote	AI-generated motivational quote.
+/8ball	Fun prediction command.
+/mysterydrop	Random “loot drop” event (XP, role, or emoji).
+/royalpass	Displays seasonal progress and roles.
+🧱 Dashboard Integration
+
+Add backend endpoints for your dashboard (Express or Fastify):
+
+Route	Description
+/api/commands	Returns all command states (enabled/disabled).
+/api/toggle/:command	Toggles command activation.
+/api/logs	Returns latest moderation logs.
+/api/analytics	Returns server and message stats.
+/api/premium/:user	Returns premium access status.
+🧩 Command Enhancements
+
+All embeds use black background, white text, monospace font.
+
+Add animated typing indicator (simulate AI thinking).
+
+Logs written to data/logs.json.
+
+Each premium command checks:
+
+if (!isPremiumUser(user.id)) return interaction.reply("Access restricted: Premium feature.");
+
+
+Add /premiuminfo to explain benefits and show current user tier.
+
+⚙️ Voice Removal Instructions
+
+Remove or disable:
+
+/summarizevoice, /transcribe, /tts, /voiceai, /play, /join, /leave, or any speech-based command.
+
+Delete or comment out any import related to:
+
+discord.js/voice
+
+@discordjs/opus
+
+ytdl-core
+
+openai.audio
+
+speechrecognition, fluent-ffmpeg, or wav modules.
+
+All summarization should be text-only, using message history context.
+
+🧩 Premium System Logic
+
+Add a simple config in /config/premium.json:
+
+{
+  "users": ["1234567890", "9876543210"],
+  "roles": ["Premium", "Architect"]
+}
+
+
+Helper:
+
+function isPremiumUser(id, member) {
+  const premium = require("../config/premium.json");
+  return premium.users.includes(id) || member.roles.cache.some(r => premium.roles.includes(r.name));
+}
+
+🖥️ Optional Dashboard Enhancements
+
+Add to your existing dashboard:
+
+“Command Manager” panel showing all bot commands with enable/disable toggles.
+
+“Server Insights” chart: uptime, engagement, sentiment.
+
+“Premium Access” tab: users with premium status.
+
+All UI styled in black-and-white terminal aesthetic using IBM Plex Mono.
+
+✅ Final Rules for AI
+
+No voice, audio, or external media playback.
+
+Keep everything text, code, and data-focused.
+
+Every response from the bot should look like this example:
+
+> Command executed: /summarize
+> Summary complete.
+> Data points analyzed: 142 messages.
+> Conclusion: Positive community engagement.
+
+🧩 Final Enhancement Prompts (Run in Replit AI after update)
+
+After implementing, ask Replit AI sequentially:
+
+“Add GSAP-like typing animation to all AI replies.”
+
+“Add command logs for every moderation and AI action.”
+
+“Add a REST API route for dashboard to fetch live stats.”
+
+“Add a command cooldown system to prevent spam.”
+
+“Add premium user role check before running premium commands.”
+
+🚀 Goal Output
+
+Your updated bot should act like a living AI control system, handling commands, analytics, moderation, and dashboards —
+all text-based, premium-ready, and completely voice-free.
